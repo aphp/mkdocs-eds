@@ -13,13 +13,13 @@ A small collection of MkDocs plugins and Markdown extensions to make technical d
 
 ## Installation
 
-Add the package to your project (requires Python ≥ 3.9):
+Add the package to your project (requires Python ≥ 3.10):
 
 ```toml
 # pyproject.toml
 [project.optional-dependencies]
 docs = [
-  "mkdocs-eds @ git+https://github.com/aphp/mkdocs-eds.git@main#egg=mkdocs-eds ; python_version>='3.9'",
+  "mkdocs-eds @ git+https://github.com/aphp/mkdocs-eds.git@main#egg=mkdocs-eds ; python_version>='3.10'",
 ]
 ```
 
