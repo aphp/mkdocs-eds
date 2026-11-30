@@ -9,9 +9,8 @@ license = { file = "LICENSE" }
 urls.homepage = "https://github.com/aphp/mkdocs-eds/"
 urls.repository = "https://github.com/aphp/mkdocs-eds/"
 dynamic = ["version"]
-requires-python = ">=3.9,<4.0"
+requires-python = ">=3.10,<4.0"
 dependencies = [
-    "astunparse",
     "beautifulsoup4",
     "griffe",
     "html5lib",

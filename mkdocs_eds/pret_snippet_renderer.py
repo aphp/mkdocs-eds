@@ -9,7 +9,6 @@ from pathlib import Path
 from textwrap import dedent
 from typing import Tuple
 
-import astunparse
 from markdown.extensions import Extension
 from markdown.extensions.attr_list import get_attrs
 from markdown.extensions.codehilite import parse_hl_lines
@@ -148,13 +147,14 @@ def run_code_with_result(code, env, tmp_dir, filename: str, block_idx):
             )
             if isinstance(last_expr, ast.Expr)
             else last_expr,
-        ]
+        ],
+        type_ignores=[],
     )
     new_body = ast.fix_missing_locations(new_body)
     path_before = sys.path
     try:
         sys.path = [os.getcwd()] + sys.path
-        new_body = astunparse.unparse(new_body)
+        new_body = ast.unparse(new_body)
         tmp_filename = Path(tmp_dir) / filename
         tmp_filename.write_text(new_body)
         exec(compile(new_body, tmp_filename, "exec"), env)

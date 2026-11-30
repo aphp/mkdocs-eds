@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     # Main docs are built in another workflow, we don't have to test them outside of PR
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     steps:
